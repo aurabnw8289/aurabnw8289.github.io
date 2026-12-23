@@ -920,6 +920,41 @@
     line-height: 1.4;
   }
 
+  /* grouped treatment checklist */
+  .svc-hint {
+    margin: -2px 0 12px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  .svc-group {
+    min-width: 0;
+  }
+
+  .svc-group + .svc-group {
+    margin-top: 6px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .group-head {
+    margin: 0 0 10px;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--gold-ink);
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+
+  .group-hint {
+    margin: 0 0 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    line-height: 1.5;
+  }
+
   .chips {
     display: flex;
     flex-wrap: wrap;
@@ -1840,8 +1875,12 @@
       </div>
 
       <div class="field">
-        <span class="field-label" id="svcLabel">희망 시술 <span class="req">하나 이상</span></span>
+        <span class="field-label" id="svcLabel">시술 내용 <span class="req">하나 이상</span></span>
+        <p class="svc-hint">받고 싶으신(또는 진행 중인) 시술을 그룹별로 모두 체크해 주세요. 복수 선택이 가능합니다.</p>
         <div class="svc-list" role="group" aria-labelledby="svcLabel">
+
+          <section class="svc-group" aria-labelledby="groupPmu">
+            <h3 class="group-head" id="groupPmu">반영구메이크업</h3>
 
           <div class="svc-block">
             <button type="button" class="svc-card" data-svc="brow" aria-pressed="false">
@@ -1915,6 +1954,11 @@
             </div>
           </div>
 
+          </section>
+
+          <section class="svc-group" aria-labelledby="groupHair">
+            <h3 class="group-head" id="groupHair">스마트헤어</h3>
+
           <div class="svc-block">
             <button type="button" class="svc-card" data-svc="hair" aria-pressed="false">
               <span class="svc-ico" aria-hidden="true">
@@ -1938,6 +1982,27 @@
               </div>
             </div>
           </div>
+
+          </section>
+
+          <section class="svc-group" aria-labelledby="groupArea">
+            <h3 class="group-head" id="groupArea">윤결·부위 관리</h3>
+            <p class="group-hint">원하시는 부위를 모두 선택해 주세요. (비용은 상담 시 안내드립니다)</p>
+            <div class="chips" role="group" aria-label="윤결·부위 관리 부위 선택">
+              <button type="button" class="chip" data-area="이마" aria-pressed="false">이마</button>
+              <button type="button" class="chip" data-area="팔자주름" aria-pressed="false">팔자주름</button>
+              <button type="button" class="chip" data-area="리프팅" aria-pressed="false">리프팅</button>
+              <button type="button" class="chip" data-area="코" aria-pressed="false">코</button>
+              <button type="button" class="chip" data-area="입옆 팔자주름" aria-pressed="false">입옆 팔자주름</button>
+              <button type="button" class="chip" data-area="입술" aria-pressed="false">입술</button>
+            </div>
+          </section>
+
+          <section class="svc-group" aria-labelledby="groupEtc">
+            <h3 class="group-head" id="groupEtc">기타(직접 입력)</h3>
+            <p class="group-hint">목록에 없는 시술은 직접 적어 주세요.</p>
+            <input class="input" id="etcInput" type="text" maxlength="80" placeholder="예: 속눈썹 펌, 피부 관리 등" aria-label="기타 시술 직접 입력" enterkeyhint="done">
+          </section>
 
         </div>
       </div>
@@ -2120,6 +2185,7 @@
   var STORAGE_PREFIX = 'aura_intake_';
   var STEP_NAMES = { 1: '기본 정보', 2: '희망 시술', 3: '피부·안전 문진', 4: '완료 및 전송' };
   var SVC_KEYS = ['brow', 'eye', 'lips', 'smp', 'hair'];
+  var AREA_OPTIONS = ['이마', '팔자주름', '리프팅', '코', '입옆 팔자주름', '입술'];
   var ACCOUNTS = {
     pmu: { name: '반영구메이크업 · SMP', bank: '농협', number: '352-0610-5671-43', holder: '정명숙' },
     hair: { name: '스마트헤어', bank: '농협', number: '615016-56-167503', holder: '박서영' }
@@ -2154,6 +2220,8 @@
     brow: '',
     smp: [],
     hair: [],
+    areas: [],
+    etc: '',
     image: '',
     pmuHistory: '',
     scar: '',
@@ -2397,19 +2465,24 @@
     document.querySelectorAll('[data-subgroup="hair"] [data-sub]').forEach(function (c) {
       c.setAttribute('aria-pressed', state.hair.indexOf(c.getAttribute('data-sub')) !== -1 ? 'true' : 'false');
     });
+    document.querySelectorAll('[data-area]').forEach(function (b) {
+      b.setAttribute('aria-pressed', state.areas.indexOf(b.getAttribute('data-area')) !== -1 ? 'true' : 'false');
+    });
     document.querySelectorAll('[data-image]').forEach(function (b) {
       b.setAttribute('aria-pressed', state.image === b.getAttribute('data-image') ? 'true' : 'false');
     });
   }
 
   function anyService() {
-    return SVC_KEYS.some(function (k) { return state.services[k]; });
+    return SVC_KEYS.some(function (k) { return state.services[k]; }) ||
+      state.areas.length > 0 ||
+      !!state.etc.trim();
   }
 
   function validateStep2() {
     var el = $('err2');
     if (!anyService()) {
-      el.textContent = '희망하시는 시술을 하나 이상 선택해 주세요.';
+      el.textContent = '시술 내용을 하나 이상 선택하거나 기타란에 입력해 주세요.';
       el.hidden = false;
       var first = document.querySelector('[data-svc]');
       if (first) first.focus({ preventScroll: false });
@@ -2487,6 +2560,18 @@
     return lines;
   }
 
+  function areaLines() {
+    return AREA_OPTIONS.filter(function (a) { return state.areas.indexOf(a) !== -1; });
+  }
+
+  function treatmentLines() {
+    var lines = serviceLines();
+    var areas = areaLines();
+    if (areas.length) lines.push('윤결·부위 관리 · ' + areas.join(', '));
+    if (state.etc.trim()) lines.push('기타 · ' + state.etc.trim());
+    return lines;
+  }
+
   function safetyLines() {
     if (state.safety.length === 0 || state.safety.indexOf('none') !== -1) return ['해당 사항 없음'];
     return SAFETY_ORDER.filter(function (id) { return state.safety.indexOf(id) !== -1; })
@@ -2505,7 +2590,7 @@
   function buildSummaryText(d) {
     var lines = [];
     var b = birthOnly();
-    var svc = serviceLines();
+    var svc = treatmentLines();
     var sf = safetyLines();
 
     lines.push('[AI와 아우라 반영구메이크업 · 스마트헤어 모바일 문진표]');
@@ -2521,7 +2606,7 @@
     lines.push('· 휴대전화: ' + state.phone);
     lines.push('');
     lines.push('■ 희망 시술 및 디자인 선호');
-    lines.push('· 희망 시술: ' + (svc.length ? svc.join(' / ') : '미선택'));
+    lines.push('· 시술 내용: ' + (svc.length ? svc.join(' / ') : '미선택'));
     lines.push('· 원하는 이미지: ' + (IMAGE_OPTIONS[state.image] || '미선택'));
     lines.push('· 참고: 정면 사진 1장을 함께 보내면 AI 얼굴 분석이 더 정확해집니다.');
     lines.push('');
@@ -2543,7 +2628,7 @@
   }
 
   function renderSummary() {
-    var svc = serviceLines();
+    var svc = treatmentLines();
     var sf = safetyLines();
     var tagHtml = sf.map(function (s) {
       return '<span class="sum-tag">' + esc(s) + '</span>';
@@ -2563,7 +2648,7 @@
       '<div class="sum-group">' +
         '<h3>희망 시술 및 디자인 선호</h3>' +
         '<dl class="sum-dl">' +
-          '<div><dt>희망 시술</dt><dd>' + esc(svc.length ? svc.join(' / ') : '미선택') + '</dd></div>' +
+          '<div><dt>시술 내용</dt><dd>' + esc(svc.length ? svc.join(' / ') : '미선택') + '</dd></div>' +
           '<div><dt>원하는 이미지</dt><dd>' + esc(IMAGE_OPTIONS[state.image] || '미선택') + '</dd></div>' +
         '</dl>' +
       '</div>' +
@@ -2640,7 +2725,7 @@
       savedAt: d.toISOString(),
       name: state.name.trim(),
       phone: state.phone,
-      services: serviceLines(),
+      services: treatmentLines(),
       image: IMAGE_OPTIONS[state.image] || '',
       summary: buildSummaryText(d)
     };
@@ -2854,6 +2939,8 @@
     state.brow = '';
     state.smp = [];
     state.hair = [];
+    state.areas = [];
+    state.etc = '';
     state.image = '';
     state.pmuHistory = '';
     state.scar = '';
@@ -2870,6 +2957,7 @@
     $('daySelect').value = '';
     $('phoneInput').value = '';
     $('notesInput').value = '';
+    $('etcInput').value = '';
     markInvalid($('nameInput'), false);
     markInvalid($('phoneInput'), false);
     setFieldError('err-name', '');
@@ -3047,6 +3135,27 @@
         }
         syncServices();
       });
+    });
+
+    document.querySelectorAll('[data-area]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = btn.getAttribute('data-area');
+        var i = state.areas.indexOf(v);
+        if (i === -1) state.areas.push(v); else state.areas.splice(i, 1);
+        syncServices();
+        if (anyService()) {
+          $('err2').hidden = true;
+          $('err2').textContent = '';
+        }
+      });
+    });
+
+    $('etcInput').addEventListener('input', function (e) {
+      state.etc = e.target.value;
+      if (anyService()) {
+        $('err2').hidden = true;
+        $('err2').textContent = '';
+      }
     });
 
     document.querySelectorAll('[data-image]').forEach(function (btn) {

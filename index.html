@@ -1321,6 +1321,31 @@
     outline-offset: 1px;
   }
 
+  .copy-guide {
+    margin: 0 0 14px;
+    padding: 11px 13px;
+    border-radius: 12px;
+    background: var(--gold-wash);
+    border: 1px solid var(--gold-deep);
+    color: var(--ink);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .copy-guide strong {
+    color: var(--gold-ink);
+    font-weight: 700;
+  }
+
+  .copy-guide span {
+    display: block;
+    margin-top: 2px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-sub);
+  }
+
   .send-block {
     display: flex;
     flex-direction: column;
@@ -2134,6 +2159,9 @@
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
           문진 요약 복사하기
         </button>
+        <p class="copy-guide" id="copyGuide" role="status" aria-live="polite" hidden>
+          위 텍스트를 <strong>길게 눌러 '복사'를 탭</strong>해 주세요.<span>아우라뷰티.kr에서는 복사 버튼으로 바로 복사됩니다.</span>
+        </p>
       </div>
 
       <section class="pay-card" id="payCard" hidden aria-labelledby="payTitle">
@@ -2752,6 +2780,7 @@
     var nm = state.name.trim();
     $('doneSubtitle').textContent = (nm ? nm + ' 님, ' : '') + '아래 요약을 복사해 카카오톡으로 보내주세요.';
     $('parkBtn').hidden = !state.services.hair;
+    hideCopyGuide();
     saveRecord();
   }
 
@@ -2876,6 +2905,8 @@
 
   /* ---------------- copy & reset ---------------- */
 
+  var clipboardBlocked = false;
+
   function selectNode(el) {
     if (!el) return;
     try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) { /* older webviews */ } }
@@ -2891,25 +2922,115 @@
     selectNode($('summaryText'));
   }
 
-  /* Copy with a webview-safe fallback: select the text so the user can copy it by hand. */
+  function showCopyGuide() {
+    var g = $('copyGuide');
+    if (g) g.hidden = false;
+  }
+
+  function hideCopyGuide() {
+    var g = $('copyGuide');
+    if (g) g.hidden = true;
+  }
+
+  /* Fallback for mobile webviews: an off-screen textarea selected and copied synchronously. */
+  function legacyCopy(text, editable) {
+    var ok = false;
+    var ta = null;
+    var prevFocus = document.activeElement;
+    try {
+      ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('aria-hidden', 'true');
+      ta.setAttribute('tabindex', '-1');
+      if (editable) {
+        ta.contentEditable = 'true';
+        ta.readOnly = false;
+      } else {
+        ta.setAttribute('readonly', '');
+      }
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.width = '2px';
+      ta.style.height = '2px';
+      ta.style.padding = '0';
+      ta.style.margin = '0';
+      ta.style.border = '0';
+      ta.style.outline = 'none';
+      ta.style.boxShadow = 'none';
+      ta.style.background = 'transparent';
+      ta.style.color = 'transparent';
+      ta.style.caretColor = 'transparent';
+      ta.style.opacity = '0';
+      ta.style.fontSize = '16px';
+      ta.style.lineHeight = '1';
+      ta.style.pointerEvents = 'none';
+      document.body.appendChild(ta);
+      try { ta.focus({ preventScroll: true }); } catch (e1) { try { ta.focus(); } catch (e2) {} }
+      try { ta.select(); } catch (e3) {}
+      try { ta.setSelectionRange(0, text.length); } catch (e4) {}
+      ok = !!(document.execCommand && document.execCommand('copy'));
+    } catch (e) {
+      ok = false;
+    }
+    try { if (ta && ta.parentNode) ta.parentNode.removeChild(ta); } catch (e5) {}
+    try {
+      if (prevFocus && prevFocus !== document.body && prevFocus.focus) {
+        prevFocus.focus({ preventScroll: true });
+      }
+    } catch (e6) {}
+    return !!ok;
+  }
+
+  function legacyCopyWithRetry(text) {
+    if (legacyCopy(text, false)) return true;
+    var ua = navigator.userAgent || '';
+    var isIOS = /iP(hone|ad|od)/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (isIOS) return legacyCopy(text, true);
+    return false;
+  }
+
+  /* Copy with mobile-webview fallbacks:
+     1) navigator.clipboard.writeText
+     2) off-screen textarea + execCommand('copy')
+     3) select the visible text and show a short guide under the button */
   function copyText(text, opts) {
     opts = opts || {};
-    var done = function () { if (opts.onDone) opts.onDone(); };
+    text = text || '';
+    var settled = false;
+    var done = function () {
+      if (settled) return;
+      settled = true;
+      hideCopyGuide();
+      if (opts.onDone) opts.onDone();
+    };
     var blocked = function () {
-      if (opts.select) opts.select();
+      if (settled) return;
+      settled = true;
+      try { if (opts.select) opts.select(); } catch (e) {}
       if (opts.onBlocked) opts.onBlocked();
+      else {
+        showCopyGuide();
+        toast("길게 눌러 '복사'를 탭해 주세요.", true);
+      }
     };
     var fallback = function () {
-      var ok = false;
-      try {
-        if (opts.select) opts.select();
-        ok = !!(document.execCommand && document.execCommand('copy'));
-      } catch (e) { ok = false; }
-      if (ok) done(); else blocked();
+      if (settled) return;
+      if (legacyCopyWithRetry(text)) done(); else blocked();
     };
 
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
+    if (!clipboardBlocked && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        var p = navigator.clipboard.writeText(text);
+        if (p && typeof p.then === 'function') {
+          p.then(done, function () { clipboardBlocked = true; fallback(); });
+        } else {
+          done();
+        }
+      } catch (e) {
+        clipboardBlocked = true;
+        fallback();
+      }
     } else {
       fallback();
     }
@@ -2919,9 +3040,13 @@
     var text = $('summaryText').textContent || '';
     copyText(text, {
       select: selectSummary,
-      onDone: function () { toast('문진 요약이 복사되었습니다.'); },
+      onDone: function () {
+        hideCopyGuide();
+        toast('문진 요약이 복사되었습니다.');
+      },
       onBlocked: function () {
-        toast('복사가 차단되어 있어요. 텍스트를 길게 눌러 전체 선택 후 복사해 주세요.', true);
+        showCopyGuide();
+        toast("길게 눌러 '복사'를 탭해 주세요.", true);
       }
     });
   }
@@ -3215,12 +3340,17 @@
     $('copyBtn').addEventListener('click', copySummary);
 
     $('kakaoBtn').addEventListener('click', function () {
+      /* Copy as much as possible before the link opens. Never prevent or delay the link navigation. */
       var text = $('summaryText').textContent || '';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
+      if (!text) return;
+      if (!clipboardBlocked && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
         try {
-          navigator.clipboard.writeText(text).catch(function () { /* user can copy manually */ });
-        } catch (e) { /* ignore */ }
+          var p = navigator.clipboard.writeText(text);
+          if (p && typeof p.catch === 'function') p.catch(function () { clipboardBlocked = true; });
+        } catch (e) { clipboardBlocked = true; }
       }
+      /* Synchronous fallback inside the same tap gesture */
+      legacyCopyWithRetry(text);
     });
 
     $('restartBtn').addEventListener('click', function () {

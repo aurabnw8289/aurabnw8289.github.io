@@ -2238,6 +2238,53 @@
     font-weight: 800;
   }
 
+  /* ---------- Step 3: mutual agreement & notice check ---------- */
+  .agree-box {
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--gold-wash);
+  }
+
+  .agree-text {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.68;
+    color: var(--ink-sub);
+  }
+
+  .agree-box .check-row .check-label {
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .agree-box .field-hint {
+    margin-top: 9px;
+  }
+
+  /* ---------- Step 4: deposit notice ---------- */
+  .deposit-card {
+    margin-bottom: 14px;
+    padding: 15px 16px;
+    border-radius: 18px;
+    border: 1px solid var(--gold-deep);
+    background: linear-gradient(180deg, var(--gold-wash) 0%, var(--surface) 100%);
+  }
+
+  .deposit-card .pay-title {
+    margin-bottom: 6px;
+  }
+
+  .deposit-text {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * {
       transition: none !important;
@@ -2687,6 +2734,18 @@
         <textarea class="input textarea" id="notesInput" rows="4" maxlength="500" placeholder="예: 색소를 연하게 하고 싶어요 / 피부가 예민한 편입니다"></textarea>
       </div>
 
+      <div class="field">
+        <span class="field-label" id="agreeLabel">상호 협의 · 주의사항 숙지 확인</span>
+        <div class="agree-box">
+          <p class="agree-text" id="agreeText">본 시술은 사전 문진과 충분한 상담을 거쳐 디자인·색상·범위에 대해 고객과 시술자가 상호 협의한 뒤 진행됩니다. 개인의 피부 상태, 회복 속도, 사후 관리에 따라 결과와 유지 기간은 다를 수 있으며, 시술 전 안내드린 주의사항을 숙지하고 동의합니다.</p>
+          <button type="button" class="check-row" data-agree aria-pressed="false" aria-describedby="agreeText">
+            <span class="box" aria-hidden="true"></span>
+            <span class="check-label">위 내용을 확인하고 동의합니다</span>
+          </button>
+          <p class="field-hint">체크하지 않으셔도 문진은 그대로 완료됩니다. 상담 시 함께 안내드립니다.</p>
+        </div>
+      </div>
+
       <p class="form-error" id="err3" role="alert" hidden></p>
 
       <div class="step-nav">
@@ -2721,6 +2780,11 @@
           위 텍스트를 <strong>길게 눌러 '복사'를 탭</strong>해 주세요.<span>아우라뷰티.kr에서는 복사 버튼으로 바로 복사됩니다.</span>
         </p>
       </div>
+
+      <section class="deposit-card" id="depositCard" aria-labelledby="depositTitle">
+        <h3 class="pay-title" id="depositTitle">예약금 안내</h3>
+        <p class="deposit-text">시술 일정 확정을 위해 예약금 10만 원을 먼저 안내드리고 있습니다. 입금 확인 후 해당 시간을 고객님 전용으로 확정해 드리며, 예약금은 시술 당일 전체 금액에서 차감됩니다.</p>
+      </section>
 
       <section class="pay-card" id="payCard" hidden aria-labelledby="payTitle">
         <div class="pay-head">
@@ -2838,6 +2902,7 @@
     scar: '',
     skin: '',
     safety: [],
+    agree: false,
     notes: '',
     savedTs: null,
     savedOk: false
@@ -3161,6 +3226,9 @@
     });
     var hasCond = state.safety.some(function (x) { return x !== 'none'; });
     $('safetyWarn').hidden = !hasCond;
+    document.querySelectorAll('[data-agree]').forEach(function (b) {
+      b.setAttribute('aria-pressed', state.agree ? 'true' : 'false');
+    });
     if (!needScar) setFieldError('err-scar', '');
   }
 
@@ -3242,6 +3310,7 @@
       sf.forEach(function (s) { lines.push('  - ' + s); });
     }
     lines.push('· 궁금한 점 / 요청사항: ' + (state.notes.trim() ? state.notes.trim().replace(/\r?\n/g, ' / ') : '없음'));
+    lines.push('· 상호 협의·주의사항 숙지: ' + (state.agree ? '동의함' : '미확인'));
     lines.push('');
     lines.push('■ 개인정보 수집·이용: ' + (state.consent === true ? '동의함' : '미동의'));
     lines.push('문진 일시: ' + formatDateTime(d));
@@ -3280,6 +3349,7 @@
           '<div><dt>기존 반영구 시술</dt><dd>' + esc(historyText()) + '</dd></div>' +
           '<div><dt>피부 타입</dt><dd>' + esc(SKIN_OPTIONS[state.skin] || '미선택') + '</dd></div>' +
           '<div><dt>시술 전 확인 사항</dt><dd>' + tagHtml + '</dd></div>' +
+          '<div><dt>상호 협의 확인</dt><dd>' + (state.agree ? '동의함' : '미확인') + '</dd></div>' +
           '<div><dt>요청사항</dt><dd>' + notesHtml + '</dd></div>' +
         '</dl>' +
       '</div>';
@@ -3890,6 +3960,7 @@
     state.scar = '';
     state.skin = '';
     state.safety = [];
+    state.agree = false;
     state.notes = '';
     state.savedTs = null;
     state.savedOk = false;
@@ -4162,6 +4233,13 @@
 
     $('notesInput').addEventListener('input', function (e) {
       state.notes = e.target.value;
+    });
+
+    document.querySelectorAll('[data-agree]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.agree = !state.agree;
+        syncStep3();
+      });
     });
 
     /* step 4 */

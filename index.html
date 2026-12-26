@@ -16,8 +16,8 @@
 <meta property="og:title" content="AI와 아우라 반영구메이크업 · 스마트헤어 모바일 문진표">
 <meta property="og:description" content="나이 들수록 달라지는 얼굴과 머리, 혼자 고민하지 마세요. AI 분석과 세계뷰티명장 AURA의 섬세한 손길로 40~70대 여성의 자연스러운 아름다움과 자신감을 되찾아 드립니다.">
 <meta property="og:url" content="https://xn--oi2bk6j0wgvpbc24a.kr/">
-<meta property="og:image" content="https://xn--oi2bk6j0wgvpbc24a.kr/og-aura-v2.jpg">
-<meta property="og:image:secure_url" content="https://xn--oi2bk6j0wgvpbc24a.kr/og-aura-v2.jpg">
+<meta property="og:image" content="https://xn--oi2bk6j0wgvpbc24a.kr/og-aura-v3.jpg">
+<meta property="og:image:secure_url" content="https://xn--oi2bk6j0wgvpbc24a.kr/og-aura-v3.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI와 아우라 반영구메이크업 · 스마트헤어 모바일 문진표">
 <meta name="twitter:description" content="나이 들수록 달라지는 얼굴과 머리, 혼자 고민하지 마세요. AI 분석과 세계뷰티명장 AURA의 섬세한 손길로 40~70대 여성의 자연스러운 아름다움과 자신감을 되찾아 드립니다.">
-<meta name="twitter:image" content="https://xn--oi2bk6j0wgvpbc24a.kr/og-aura-v2.jpg">
+<meta name="twitter:image" content="https://xn--oi2bk6j0wgvpbc24a.kr/og-aura-v3.jpg">
 <style>
   /* Look — three things this page could be:
      1) a salon's ivory letterpress consultation card, inlaid with a champagne-gold rule and wax-seal mark,
@@ -94,7 +94,9 @@
   html, body {
     margin: 0;
     padding: 0;
+    /* clip instead of hidden: hidden turns body into a scroll container and stops the sticky step bar */
     overflow-x: hidden;
+    overflow-x: clip;
     background-color: var(--bg);
   }
 
@@ -475,11 +477,42 @@
     outline-offset: 2px;
   }
 
+  /* What to press on this screen — burnt orange with white ink (4.9:1 – 6.2:1).
+     Gold stays on selection states so an action never looks like a chosen answer. */
   .btn-primary {
-    background: linear-gradient(135deg, #D9B66F 0%, #C5A059 45%, #B8934A 100%);
-    color: #2B1C12;
-    border-color: #A9853F;
-    box-shadow: 0 5px 16px rgba(184, 147, 74, 0.28);
+    background: linear-gradient(135deg, #BC531E 0%, #B04E20 55%, #A24518 100%);
+    color: #FFFFFF;
+    border-color: #8E3B12;
+    box-shadow: 0 6px 18px rgba(176, 78, 32, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  }
+
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #AD4B1D 0%, #A24518 55%, #96411A 100%);
+    }
+  }
+
+  /* KakaoTalk open chat — Kakao yellow with dark ink (13.7:1) */
+  .btn-kakao {
+    min-height: 58px;
+    font-size: 17px;
+    font-weight: 800;
+    background: #FEE500;
+    color: #191919;
+    border-color: #E2CB00;
+    box-shadow: 0 6px 18px rgba(180, 150, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  @media (hover: hover) {
+    .btn-kakao:hover {
+      background: #F5DC00;
+    }
+  }
+
+  .copy-block .btn-primary {
+    min-height: 56px;
+    font-size: 17px;
+    font-weight: 800;
   }
 
   .btn-secondary {
@@ -549,6 +582,10 @@
   .nav-next {
     flex: 1;
     width: auto;
+    min-height: 56px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
   }
 
   /* ---------- Form fields ---------- */
@@ -678,6 +715,18 @@
     font-size: 14px;
     font-weight: 600;
     line-height: 1.5;
+  }
+
+  /* ring shown on the item a next button is sending the customer back to */
+  .needs-attn {
+    border-radius: 14px;
+    box-shadow: 0 0 0 3px rgba(161, 64, 47, 0.42);
+    animation: attnPulse 1.1s ease 2;
+  }
+
+  @keyframes attnPulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(161, 64, 47, 0.42); }
+    50% { box-shadow: 0 0 0 8px rgba(161, 64, 47, 0.10); }
   }
 
   /* Segmented radio-style buttons */
@@ -1721,8 +1770,10 @@
   .toast {
     position: fixed;
     left: 50%;
-    bottom: calc(26px + env(safe-area-inset-bottom));
-    transform: translate(-50%, 10px);
+    /* just under the sticky top bar: the item a next button scrolls to sits mid-screen,
+       so the notice never covers the item or the bottom 이전/다음 bar */
+    top: calc(74px + env(safe-area-inset-top));
+    transform: translate(-50%, -10px);
     z-index: 100;
     max-width: calc(100% - 32px);
     width: max-content;
@@ -2111,7 +2162,8 @@
       </div>
 
       <div class="field">
-        <span class="field-label" id="safetyLabel">시술 전 필수 확인 <span class="req">하나 이상</span></span>
+        <span class="field-label" id="safetyLabel">시술 전 확인 사항 <span class="req">해당하면 체크</span></span>
+        <p class="field-hint">해당하는 항목이 없으시면 ‘해당 사항 없음’을 눌러 주세요. 고르지 않으셔도 문진은 그대로 넘어가며, 상담 시 함께 확인합니다.</p>
         <div class="check-list" role="group" aria-labelledby="safetyLabel">
           <button type="button" class="check-row" data-safety="keloid" aria-pressed="false">
             <span class="box" aria-hidden="true"></span>
@@ -2175,7 +2227,7 @@
           <span class="copy-hint">길게 눌러 전체 선택</span>
         </div>
         <pre class="summary-text" id="summaryText" tabindex="0" aria-label="문진 요약 텍스트"></pre>
-        <button type="button" class="btn btn-secondary" id="copyBtn">
+        <button type="button" class="btn btn-primary" id="copyBtn">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h2"/></svg>
           문진 요약 복사하기
         </button>
@@ -2196,7 +2248,7 @@
         <h3 class="send-title">문진 보내기</h3>
         <p class="send-desc">위 요약을 복사한 뒤 카카오톡 오픈채팅에 붙여넣어 주세요. 전화 상담도 환영합니다.</p>
 
-        <a class="btn btn-primary" id="kakaoBtn" href="https://open.kakao.com/o/s1ZNpBZi">💬 카카오톡 오픈채팅으로 보내기</a>
+        <a class="btn btn-kakao" id="kakaoBtn" href="https://open.kakao.com/o/s1ZNpBZi">💬 카카오톡 오픈채팅으로 보내기</a>
         <a class="btn btn-outline" id="phoneBtn" href="tel:01022323480">📞 정명숙 명장 전화 상담</a>
         <a class="btn btn-outline" id="parkBtn" href="tel:01088989254" hidden>✂️ 박서영 원장 상담 (스마트헤어)</a>
 
@@ -2296,7 +2348,7 @@
   }
 
   var toastTimer = null;
-  function toast(message, warn) {
+  function toast(message, warn, ms) {
     var t = $('toast');
     t.textContent = message;
     t.classList.toggle('is-warn', !!warn);
@@ -2304,7 +2356,13 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () {
       t.classList.remove('is-show');
-    }, warn ? 3600 : 2400);
+    }, ms || (warn ? 3600 : 2400));
+  }
+
+  function hideToast() {
+    clearTimeout(toastTimer);
+    var t = $('toast');
+    if (t) t.classList.remove('is-show');
   }
 
   function setFieldError(id, msg) {
@@ -2323,10 +2381,39 @@
     if (el) el.classList.toggle('invalid', !!bad);
   }
 
+  function prefersReducedMotion() {
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+  }
+
+  function flashAttention(el) {
+    if (!el) return;
+    el.classList.remove('needs-attn');
+    /* reading offsetWidth restarts the pulse when the same item is flagged again */
+    void el.offsetWidth;
+    el.classList.add('needs-attn');
+    clearTimeout(el._attnTimer);
+    el._attnTimer = setTimeout(function () { el.classList.remove('needs-attn'); }, 2400);
+  }
+
+  /* A next button never fails silently: scroll the missing item to the middle of the screen,
+     ring it in red and say what is missing in a toast. */
+  function guideToProblem(el, msg) {
+    if (el) {
+      flashAttention(el);
+      try {
+        el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+      } catch (e) {
+        try { el.scrollIntoView(); } catch (e2) { /* older webviews */ }
+      }
+    }
+    if (msg) toast(msg, true);
+  }
+
   /* ---------------- step navigation ---------------- */
 
   function showStep(n) {
     state.step = n;
+    hideToast();
     [0, 1, 2, 3, 4].forEach(function (i) {
       var sec = $('step' + i);
       if (sec) sec.hidden = (i !== n);
@@ -2430,12 +2517,13 @@
   function validateStep1() {
     var ok = true;
     var firstBad = null;
+    var firstMsg = '';
 
     if (!state.name.trim()) {
       setFieldError('err-name', '이름을 입력해 주세요.');
       markInvalid($('nameInput'), true);
       ok = false;
-      firstBad = firstBad || $('nameInput');
+      if (!firstBad) { firstBad = $('nameInput'); firstMsg = '이름을 입력해 주세요.'; }
     } else {
       setFieldError('err-name', '');
       markInvalid($('nameInput'), false);
@@ -2447,11 +2535,11 @@
     if (anyB && !allB) {
       setFieldError('err-birth', '생년월일은 연도·월·일을 모두 선택해 주세요.');
       ok = false;
-      firstBad = firstBad || $('yearInput');
+      if (!firstBad) { firstBad = $('yearInput'); firstMsg = '생년월일은 연도·월·일을 모두 선택해 주세요.'; }
     } else if (y && (!/^\d{4}$/.test(y) || parseInt(y, 10) < 1900 || parseInt(y, 10) > new Date().getFullYear())) {
       setFieldError('err-birth', '생년월일 연도를 정확히 입력해 주세요. (예: 1962)');
       ok = false;
-      firstBad = firstBad || $('yearInput');
+      if (!firstBad) { firstBad = $('yearInput'); firstMsg = '생년월일 연도를 정확히 입력해 주세요. (예: 1962)'; }
     } else {
       setFieldError('err-birth', '');
     }
@@ -2461,12 +2549,12 @@
       setFieldError('err-phone', '휴대전화 번호를 입력해 주세요.');
       markInvalid($('phoneInput'), true);
       ok = false;
-      firstBad = firstBad || $('phoneInput');
+      if (!firstBad) { firstBad = $('phoneInput'); firstMsg = '휴대전화 번호를 입력해 주세요.'; }
     } else if (digits.length < 10 || digits.length > 11 || digits.charAt(0) !== '0') {
       setFieldError('err-phone', '휴대전화 번호를 정확히 입력해 주세요. (예: 010-2232-3480)');
       markInvalid($('phoneInput'), true);
       ok = false;
-      firstBad = firstBad || $('phoneInput');
+      if (!firstBad) { firstBad = $('phoneInput'); firstMsg = '휴대전화 번호를 정확히 입력해 주세요.'; }
     } else {
       setFieldError('err-phone', '');
       markInvalid($('phoneInput'), false);
@@ -2480,17 +2568,19 @@
       note.hidden = false;
       $('consentBlock').classList.add('is-attention');
       ok = false;
-      firstBad = firstBad || $('policyToggle');
+      if (!firstBad) {
+        firstBad = $('consentBlock');
+        firstMsg = state.consent === false
+          ? '개인정보 수집·이용 ‘동의’를 선택해 주셔야 다음 단계로 갈 수 있습니다.'
+          : '개인정보 수집·이용 ‘동의’를 선택해 주세요.';
+      }
     } else {
       note.hidden = true;
       note.textContent = '';
       $('consentBlock').classList.remove('is-attention');
     }
 
-    if (!ok && firstBad) {
-      try { firstBad.focus({ preventScroll: false }); } catch (e) { firstBad.focus(); }
-    }
-    return ok;
+    return { ok: ok, el: firstBad, msg: firstMsg };
   }
 
   /* ---------------- step 2 : services ---------------- */
@@ -2532,13 +2622,11 @@
     if (!anyService()) {
       el.textContent = '시술 내용을 하나 이상 선택하거나 기타란에 입력해 주세요.';
       el.hidden = false;
-      var first = document.querySelector('[data-svc]');
-      if (first) first.focus({ preventScroll: false });
-      return false;
+      return { ok: false, el: document.querySelector('#step2 [data-svc]'), msg: '시술 내용을 하나 이상 선택해 주세요. 목록에 없으면 ‘기타’에 직접 적어 주세요.' };
     }
     el.hidden = true;
     el.textContent = '';
-    return true;
+    return { ok: true };
   }
 
   /* ---------------- step 3 : skin & safety ---------------- */
@@ -2562,33 +2650,6 @@
     var hasCond = state.safety.some(function (x) { return x !== 'none'; });
     $('safetyWarn').hidden = !hasCond;
     if (!needScar) setFieldError('err-scar', '');
-  }
-
-  function validateStep3() {
-    var msgs = [];
-    if (state.safety.length === 0) {
-      msgs.push('시술 전 확인 항목을 선택해 주세요. 해당 사항이 없어도 ‘해당 사항 없음’을 선택해 주세요.');
-    }
-    var needScar = !!(state.pmuHistory && state.pmuHistory !== 'none');
-    if (needScar && !state.scar) {
-      msgs.push('잔흔 유무를 선택해 주세요.');
-      setFieldError('err-scar', '잔흔 유무를 선택해 주세요.');
-    } else {
-      setFieldError('err-scar', '');
-    }
-    var el = $('err3');
-    if (msgs.length) {
-      el.textContent = msgs.join(' ');
-      el.hidden = false;
-      if (state.safety.length === 0) {
-        var first = document.querySelector('[data-safety]');
-        if (first && needScar && state.scar) first.focus({ preventScroll: false });
-      }
-      return false;
-    }
-    el.hidden = true;
-    el.textContent = '';
-    return true;
   }
 
   /* ---------------- summary & records ---------------- */
@@ -2621,7 +2682,8 @@
   }
 
   function safetyLines() {
-    if (state.safety.length === 0 || state.safety.indexOf('none') !== -1) return ['해당 사항 없음'];
+    if (state.safety.length === 0) return ['미선택 (상담 시 확인)'];
+    if (state.safety.indexOf('none') !== -1) return ['해당 사항 없음'];
     return SAFETY_ORDER.filter(function (id) { return state.safety.indexOf(id) !== -1; })
       .map(function (id) { return SAFETY_LABELS[id]; });
   }
@@ -2629,8 +2691,8 @@
   function historyText() {
     if (!state.pmuHistory) return '미선택';
     var t = HISTORY_OPTIONS[state.pmuHistory] || '미선택';
-    if (state.pmuHistory !== 'none' && state.scar) {
-      t += ' · ' + (state.scar === 'yes' ? '잔흔 있음' : '잔흔 없음');
+    if (state.pmuHistory !== 'none') {
+      t += ' · ' + (state.scar === 'yes' ? '잔흔 있음' : state.scar === 'no' ? '잔흔 없음' : '잔흔 미선택');
     }
     return t;
   }
@@ -2661,8 +2723,8 @@
     lines.push('■ 피부 상태 및 안전 문진');
     lines.push('· 기존 반영구 시술: ' + historyText());
     lines.push('· 피부 타입: ' + (SKIN_OPTIONS[state.skin] || '미선택'));
-    if (sf.length === 1 && sf[0] === '해당 사항 없음') {
-      lines.push('· 시술 전 확인 사항: 해당 사항 없음');
+    if (sf.length === 1 && (sf[0] === '해당 사항 없음' || sf[0] === '미선택 (상담 시 확인)')) {
+      lines.push('· 시술 전 확인 사항: ' + sf[0]);
     } else {
       lines.push('· 시술 전 확인 사항:');
       sf.forEach(function (s) { lines.push('  - ' + s); });
@@ -2942,9 +3004,14 @@
     selectNode($('summaryText'));
   }
 
-  function showCopyGuide() {
+  var COPY_GUIDE_BLOCKED = '위 텍스트를 <strong>길게 눌러 \'복사\'를 탭</strong>해 주세요.<span>아우라뷰티.kr에서는 복사 버튼으로 바로 복사됩니다.</span>';
+  var COPY_GUIDE_DONE = '<strong>복사되었습니다.</strong> 아래 ‘카카오톡 오픈채팅으로 보내기’ 버튼을 누른 뒤, 채팅방에 길게 눌러 붙여넣어 주세요.';
+
+  function showCopyGuide(html) {
     var g = $('copyGuide');
-    if (g) g.hidden = false;
+    if (!g) return;
+    g.innerHTML = html || COPY_GUIDE_BLOCKED;
+    g.hidden = false;
   }
 
   function hideCopyGuide() {
@@ -3061,8 +3128,8 @@
     copyText(text, {
       select: selectSummary,
       onDone: function () {
-        hideCopyGuide();
-        toast('문진 요약이 복사되었습니다.');
+        showCopyGuide(COPY_GUIDE_DONE);
+        toast('문진 요약이 복사되었습니다. 카카오톡 오픈채팅에 붙여넣어 보내주세요.', false, 4200);
       },
       onBlocked: function () {
         showCopyGuide();
@@ -3145,16 +3212,20 @@
     $('prev3').addEventListener('click', function () { showStep(2); });
 
     $('next1').addEventListener('click', function () {
-      if (validateStep1()) showStep(2);
+      var v = validateStep1();
+      if (v.ok) showStep(2);
+      else guideToProblem(v.el, v.msg || '필수 항목을 확인해 주세요.');
     });
     $('next2').addEventListener('click', function () {
-      if (validateStep2()) showStep(3);
+      var v = validateStep2();
+      if (v.ok) showStep(3);
+      else guideToProblem(v.el, v.msg || '시술 내용을 하나 이상 선택해 주세요.');
     });
+    /* Step 3 never blocks: with only the basics and a service chosen the customer can always
+       finish and copy the summary. Anything left unanswered goes on as ‘미선택 (상담 시 확인)’. */
     $('next3').addEventListener('click', function () {
-      if (validateStep3()) {
-        state.savedTs = null;
-        showStep(4);
-      }
+      state.savedTs = null;
+      showStep(4);
     });
 
     /* step 1 inputs */

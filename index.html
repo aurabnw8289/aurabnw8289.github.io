@@ -2812,6 +2812,82 @@
     box-shadow: inset 0 0 0 1px var(--gold-deep), inset 0 1px 0 rgba(255, 240, 200, 0.30), 0 0 18px rgba(255, 196, 110, 0.18);
   }
 
+  /* ---------- Selected-state clarity (40~70대 가독성): bright burnt-orange & gold fill, deep espresso bold, ✓ badge ---------- */
+  .seg-btn[aria-pressed="true"],
+  .svc-card[aria-pressed="true"],
+  .chip[aria-pressed="true"],
+  .pref-btn[aria-pressed="true"],
+  .check-row[aria-pressed="true"],
+  .picker-opt[aria-checked="true"] {
+    background: linear-gradient(180deg, #FFD991 0%, #FFC36A 38%, #F9A44B 74%, #E97D2E 100%);
+    border: 2px solid #FFE3AA;
+    color: #231005;
+    font-weight: 800;
+    box-shadow: inset 0 2px 0 rgba(255, 252, 240, 0.60), 0 0 0 1px rgba(255, 227, 170, 0.55), 0 0 20px rgba(255, 176, 80, 0.55), 0 6px 16px rgba(0, 0, 0, 0.30);
+  }
+
+  /* ✓ badge on the selected segment / chip / design buttons */
+  .seg-btn[aria-pressed="true"],
+  .chip[aria-pressed="true"],
+  .pref-btn[aria-pressed="true"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .seg-btn[aria-pressed="true"]::before,
+  .chip[aria-pressed="true"]::before,
+  .pref-btn[aria-pressed="true"]::before {
+    content: "✓";
+    flex: 0 0 auto;
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #231005;
+    color: #FFE3AA;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .pref-btn[aria-pressed="true"] {
+    justify-content: flex-start;
+  }
+
+  /* treatment cards: every line inside turns deep espresso so it stays 6:1+ on the orange fill */
+  .svc-card[aria-pressed="true"] .svc-ico { color: #231005; }
+  .svc-card[aria-pressed="true"] .svc-txt strong { color: #231005; font-weight: 800; }
+  .svc-card[aria-pressed="true"] .svc-txt small { color: #2A1407; }
+  .svc-card[aria-pressed="true"] .svc-txt small.svc-slogan { color: #231005; font-weight: 700; }
+  .svc-card[aria-pressed="true"] .svc-txt small.svc-price { color: #2A1407; font-weight: 800; }
+  .svc-card[aria-pressed="true"] .svc-check {
+    background: #231005;
+    border: 2px solid #FFE3AA;
+    color: #FFE3AA;
+  }
+  .svc-card[aria-pressed="true"] .svc-check svg { width: 16px; height: 16px; }
+
+  /* safety / agreement checkbox rows */
+  .check-row[aria-pressed="true"] .check-label { color: #231005; }
+  .check-row[aria-pressed="true"] .box {
+    background: #231005;
+    border: 2px solid #FFE3AA;
+  }
+  .check-row[aria-pressed="true"] .box::after { opacity: 1; border-color: #FFE3AA; }
+  .agree-box .check-row[aria-pressed="true"] .check-label { font-weight: 800; }
+  .check-row[data-safety="none"][aria-pressed="true"] { border-style: solid; color: #231005; font-weight: 800; }
+
+  /* month / day picker options */
+  .picker-opt[aria-checked="true"] .picker-opt-radio {
+    background: #231005;
+    border: 2px solid #FFE3AA;
+    color: #FFE3AA;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     * {
       transition: none !important;

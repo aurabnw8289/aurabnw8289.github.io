@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#17120E">
+<meta name="theme-color" content="#2B1810">
 <title>AI와 아우라 반영구메이크업·스마트헤어 모바일 문진표</title>
 <meta name="description" content="나이 들수록 달라지는 얼굴과 머리, 혼자 고민하지 마세요. AI 분석과 세계뷰티명장 AURA의 섬세한 손길로 40~70대 여성의 자연스러운 아름다움과 자신감을 되찾아 드립니다.">
 <meta name="robots" content="index, follow">
@@ -37,32 +37,37 @@
 
   :root {
     color-scheme: dark;
-    --bg: #17120E;
-    --bg-2: #1C1510;
-    --bar: #1C1510;
-    --card: #261C15;
-    --card-2: #2E221A;
-    --surface: #33251B;
-    --field: #241A13;
-    --surface-2: #3A2C20;
-    --line: rgba(218, 179, 108, 0.24);
-    --line-strong: #94784E;
-    --gold-line: rgba(218, 179, 108, 0.34);
-    --ink: #EFE6D8;
-    --ink-title: #F6EFE5;
-    --ink-sub: #C9BBA7;
-    --ink-muted: #B3A491;
-    --gold: #E6C682;
-    --gold-deep: #E0BE78;
-    --gold-ink: #E6C682;
-    --gold-soft: #3E2C1E;
-    --gold-wash: #2E221A;
-    --price: #F09863;
-    --error: #F0927F;
-    --error-soft: #3A241F;
-    --danger-fill: #A1402F;
-    --ok: #8FC6A3;
-    --shadow-sheet: 0 22px 60px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.40);
+    --bg: #1A110B;
+    --bg-2: #22150D;
+    --bar: #2B1A11;
+    --card: #33221A;
+    --card-2: #3B2719;
+    --surface: #3F2B1C;
+    --field: #2B1B12;
+    --surface-2: #4A3320;
+    --line: rgba(240, 204, 138, 0.32);
+    --line-strong: #AA8A5E;
+    --gold-line: rgba(240, 204, 138, 0.46);
+    --ink: #F6EEE1;
+    --ink-title: #FCF7EF;
+    --ink-sub: #DDCEB9;
+    --ink-muted: #C8B6A0;
+    --gold: #F3D79A;
+    --gold-deep: #E8C37F;
+    --gold-ink: #F3D79A;
+    --gold-soft: #4B3522;
+    --gold-wash: #3B2919;
+    --price: #FFB07C;
+    --error: #FF9E8A;
+    --error-soft: #47261E;
+    --danger-fill: #A6432F;
+    --ok: #9AD2AD;
+    /* lit cognac surfaces: every card and chip is a small gradient block, not a flat patch */
+    --surf-grad: linear-gradient(180deg, #483120 0%, #382519 100%);
+    --sel-grad: linear-gradient(180deg, #5A4128 0%, #48321F 100%);
+    --tile-grad: linear-gradient(180deg, #5A3B22 0%, #3D291A 100%);
+    --shine: inset 0 1px 0 rgba(255, 232, 184, 0.16);
+    --shadow-sheet: 0 0 0 4px rgba(28, 17, 11, 0.96), 0 0 0 5px rgba(232, 195, 127, 0.50), 0 0 42px rgba(255, 178, 96, 0.16), 0 24px 64px rgba(0, 0, 0, 0.58);
     --radius-sheet: 26px;
   }
 
@@ -90,9 +95,12 @@
 
   body {
     min-height: 100vh;
+    background-color: var(--bg);
     background-image:
-      radial-gradient(1100px 520px at 50% -160px, rgba(201, 93, 36, 0.16), transparent 64%),
-      radial-gradient(760px 460px at 100% 100%, rgba(224, 190, 120, 0.07), transparent 62%);
+      radial-gradient(120% 46% at 78% -6%, rgba(255, 176, 90, 0.34) 0%, rgba(255, 176, 90, 0) 62%),
+      radial-gradient(92% 38% at 2% 14%, rgba(236, 128, 58, 0.24) 0%, rgba(236, 128, 58, 0) 60%),
+      radial-gradient(120% 42% at 50% 106%, rgba(112, 56, 20, 0.55) 0%, rgba(112, 56, 20, 0) 72%),
+      linear-gradient(180deg, #2C1910 0%, #1C110A 46%, #150D08 100%);
     background-repeat: no-repeat;
     color: var(--ink);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
@@ -126,12 +134,28 @@
 
   .sheet {
     position: relative;
-    background: var(--card);
-    border: 1px solid var(--line);
+    isolation: isolate;
+    background: linear-gradient(178deg, #59391F 0%, #46301E 18%, #3A2519 42%, #2F1E14 72%, #291910 100%);
+    border: 1px solid rgba(243, 215, 154, 0.62);
     border-radius: var(--radius-sheet);
     box-shadow: var(--shadow-sheet);
     overflow: clip;
     min-width: 0;
+  }
+
+  /* Champagne light spilling in from the top-right, a breath of amber at the top-left and a warm bounce
+     at the foot. Painted above the sheet's own gradient and under every line of text (z-index -1 inside
+     the isolated sheet). */
+  .sheet::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(420px 400px at 94% -30px, rgba(255, 208, 132, 0.27) 0%, rgba(255, 208, 132, 0) 72%),
+      radial-gradient(300px 280px at 0% 20px, rgba(255, 170, 96, 0.14) 0%, rgba(255, 170, 96, 0) 72%),
+      radial-gradient(520px 300px at 50% 100%, rgba(255, 180, 100, 0.10) 0%, rgba(255, 180, 100, 0) 72%);
   }
 
   /* ---------- Top bar & progress ---------- */
@@ -143,8 +167,9 @@
     align-items: center;
     gap: 6px;
     padding: calc(10px + env(safe-area-inset-top)) 10px 10px;
-    background: var(--bar);
+    background: linear-gradient(180deg, #3D2718 0%, #2C1B12 100%);
     border-bottom: 1px solid var(--gold-line);
+    box-shadow: 0 1px 0 rgba(255, 226, 170, 0.12) inset, 0 8px 20px rgba(0, 0, 0, 0.28);
     border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
   }
 
@@ -212,7 +237,8 @@
     height: 100%;
     width: 0;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--gold), var(--gold-deep));
+    background: linear-gradient(90deg, #E8C37F 0%, #FFD794 55%, #F5B466 100%);
+    box-shadow: 0 0 10px rgba(255, 204, 120, 0.55);
     transition: width 0.3s ease;
   }
 
@@ -246,28 +272,95 @@
 
   /* ---------- Start screen ---------- */
   .step-start {
-    padding: 38px 22px 24px;
+    position: relative;
+    padding: 18px 22px 22px;
     text-align: center;
   }
 
+  /* gold-foil hairline just inside the start card, like the inner rule of an invitation */
+  .step-start::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border-radius: 20px;
+    border: 1px solid rgba(243, 215, 154, 0.20);
+    box-shadow: inset 0 0 0 3px rgba(243, 215, 154, 0.0), 0 0 0 1px rgba(20, 12, 7, 0.0);
+    pointer-events: none;
+  }
+
+  /* Hero — the antique mirror and brushes from og-aura-v3, lifted into an arched gold-foil frame with a
+     champagne halo behind it. The AURA seal medallion is pressed over the lower edge like a wax seal. */
+  .hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 0 0;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: -64px;
+    width: 360px;
+    height: 320px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(255, 212, 140, 0.40) 0%, rgba(255, 198, 118, 0.20) 44%, rgba(255, 190, 105, 0) 100%);
+    pointer-events: none;
+  }
+
+  .hero-frame {
+    position: relative;
+    width: 138px;
+    height: 158px;
+    padding: 3px;
+    border-radius: 70px 70px 20px 20px;
+    background: linear-gradient(155deg, #FFEBBE 0%, #E2B268 22%, #9A6A38 46%, #F2CE8A 70%, #B98A50 100%);
+    box-shadow: 0 0 0 1px rgba(255, 236, 190, 0.45), 0 0 0 4px rgba(38, 22, 13, 0.85), 0 0 0 5px rgba(232, 195, 127, 0.42), 0 14px 30px rgba(0, 0, 0, 0.50), 0 0 34px rgba(255, 196, 110, 0.30);
+  }
+
+  .hero-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 67px 67px 17px 17px;
+    filter: saturate(1.04) brightness(1.03);
+  }
+
+  .hero-frame::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 67px 67px 17px 17px;
+    border: 1px solid rgba(255, 238, 196, 0.42);
+    box-shadow: inset 0 0 22px rgba(20, 11, 6, 0.40);
+    pointer-events: none;
+  }
+
   .seal-wrap {
+    position: relative;
     display: flex;
     justify-content: center;
-    margin-bottom: 14px;
+    margin: -34px 0 6px;
   }
 
   .mark {
-    width: 96px;
-    height: 96px;
+    width: 84px;
+    height: 84px;
     display: block;
+    filter: drop-shadow(0 0 12px rgba(255, 205, 120, 0.40)) drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
   }
 
   .brand-line {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
     font-size: 11.5px;
     letter-spacing: 0.28em;
     font-weight: 700;
     color: var(--gold-ink);
+    text-shadow: 0 1px 8px rgba(255, 196, 110, 0.25);
   }
 
   .start-title {
@@ -278,6 +371,7 @@
     letter-spacing: -0.01em;
     margin: 0;
     color: var(--ink-title);
+    text-shadow: 0 1px 0 rgba(20, 10, 4, 0.40), 0 0 26px rgba(255, 206, 128, 0.22);
     outline: none;
   }
 
@@ -294,7 +388,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    margin: 18px auto;
+    margin: 13px auto 14px;
     max-width: 230px;
   }
 
@@ -314,10 +408,11 @@
     background: var(--gold-deep);
     transform: rotate(45deg);
     border-radius: 1px;
+    box-shadow: 0 0 10px rgba(255, 205, 120, 0.6);
   }
 
   .start-lead {
-    margin: 0 0 10px;
+    margin: 0 0 8px;
     font-family: 'Hahmlet', serif;
     font-size: clamp(17px, 4.7vw, 20px);
     font-weight: 600;
@@ -327,14 +422,14 @@
   }
 
   .start-desc {
-    margin: 0 0 14px;
+    margin: 0 0 12px;
     color: var(--ink-sub);
-    font-size: 16.5px;
-    line-height: 1.72;
+    font-size: 16px;
+    line-height: 1.62;
   }
 
   .start-note {
-    margin: 0 0 20px;
+    margin: 0 0 16px;
     font-size: 13.5px;
     font-weight: 600;
     line-height: 1.5;
@@ -345,27 +440,30 @@
     list-style: none;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    gap: 7px;
     padding: 0;
-    margin: 0 0 24px;
+    margin: 0 0 18px;
   }
 
+  /* 01–04: small engraved cognac tiles — bevel of light along the top, gold-foil number */
   .start-flow li {
-    background: var(--gold-wash);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 4px;
+    background: var(--tile-grad);
+    border: 1px solid rgba(240, 204, 138, 0.52);
+    border-radius: 14px;
+    padding: 9px 4px 10px;
     display: flex;
     flex-direction: column;
     gap: 2px;
     min-width: 0;
+    box-shadow: inset 0 1px 0 rgba(255, 231, 180, 0.30), 0 5px 12px rgba(0, 0, 0, 0.30);
   }
 
   .start-flow b {
     font-family: 'Hahmlet', serif;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
-    color: var(--gold-ink);
+    letter-spacing: 0.06em;
+    color: #F7DC9E;
     line-height: 1.3;
   }
 
@@ -380,10 +478,56 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin: 0 0 4px;
+    margin: 0 0 2px;
     font-size: 13.5px;
     font-weight: 600;
     color: var(--ink-sub);
+  }
+
+  /* who runs the salon together — a small gold-framed note under the address */
+  .partner-card {
+    margin: 12px 0 0;
+    padding: 12px 14px 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(240, 204, 138, 0.50);
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255, 205, 128, 0.14) 0%, rgba(255, 205, 128, 0) 70%),
+      linear-gradient(180deg, #4E3521 0%, #3A2719 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 232, 184, 0.22), 0 6px 16px rgba(0, 0, 0, 0.24);
+    text-align: center;
+  }
+
+  .partner-star {
+    display: block;
+    width: 15px;
+    height: 15px;
+    margin: 0 auto 4px;
+    color: var(--gold-ink);
+    filter: drop-shadow(0 0 6px rgba(255, 205, 120, 0.45));
+  }
+
+  .partner-head {
+    margin: 0 0 4px;
+    font-family: 'Hahmlet', serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #F7DC9E;
+  }
+
+  .partner-body {
+    margin: 0;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--ink-sub);
+    text-wrap: balance;
+  }
+
+  .partner-body b {
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
   }
 
   .address svg {
@@ -394,8 +538,8 @@
   }
 
   .start-foot {
-    margin-top: 14px;
-    padding-top: 12px;
+    margin-top: 12px;
+    padding-top: 10px;
     border-top: 1px solid var(--line);
   }
 
@@ -429,7 +573,7 @@
     height: 20px;
     padding: 0 6px;
     border-radius: 999px;
-    background: var(--gold-soft);
+    background: var(--sel-grad);
     color: var(--gold-ink);
     font-size: 12px;
     font-weight: 700;
@@ -466,24 +610,24 @@
     outline-offset: 2px;
   }
 
-  /* What to press on this screen — burnt orange gradient #C95D24 → #A84617 with white ink.
-     A 12% espresso veil over the gradient keeps white at 4.96:1 on the lightest stop and 6.86:1 on the
-     darkest (raw #C95D24 with white is only 4.14:1). Gold stays on selection states so an action never
-     looks like a chosen answer. */
+  /* What to press on this screen — a lit burnt-orange → champagne-gold gradient with deep espresso ink
+     (11.0:1 on the lightest stop, 8.3:1 on #F69E4A, 6.1:1 on #E97B31 and 4.8:1 on the darkest #DA6222;
+     the top gloss lifts it further), rimmed in champagne gold with a warm under-glow. Gold stays on
+     selection states so an action never looks like a chosen answer. */
   .btn-primary {
     background:
-      linear-gradient(180deg, rgba(23, 18, 14, 0.12) 0%, rgba(23, 18, 14, 0.12) 100%),
-      linear-gradient(135deg, #C95D24 0%, #B9531F 55%, #A84617 100%);
-    color: #FFFFFF;
-    border-color: #7A3410;
-    box-shadow: 0 8px 22px rgba(168, 70, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      linear-gradient(180deg, rgba(255, 244, 214, 0.55) 0%, rgba(255, 244, 214, 0) 48%),
+      linear-gradient(135deg, #FFC271 0%, #F69E4A 36%, #E97B31 70%, #DA6222 100%);
+    color: #2B1305;
+    border-color: #FFE3A9;
+    box-shadow: 0 10px 24px rgba(226, 106, 34, 0.42), 0 0 0 1px rgba(255, 226, 168, 0.35), inset 0 1px 0 rgba(255, 250, 236, 0.60), inset 0 -2px 0 rgba(150, 62, 14, 0.30);
   }
 
   @media (hover: hover) {
     .btn-primary:hover {
       background:
-        linear-gradient(180deg, rgba(23, 18, 14, 0.18) 0%, rgba(23, 18, 14, 0.18) 100%),
-        linear-gradient(135deg, #C95D24 0%, #B9531F 55%, #A84617 100%);
+        linear-gradient(180deg, rgba(255, 248, 224, 0.62) 0%, rgba(255, 244, 214, 0) 48%),
+        linear-gradient(135deg, #FFCC80 0%, #FAA652 36%, #EE8438 70%, #E06A27 100%);
     }
   }
 
@@ -511,13 +655,13 @@
   }
 
   .btn-secondary {
-    background: var(--surface);
+    background: var(--surf-grad);
     color: var(--ink-title);
     border-color: var(--gold-deep);
   }
 
   .btn-outline {
-    background: var(--surface);
+    background: var(--surf-grad);
     color: var(--ink-title);
     border-color: var(--gold-deep);
   }
@@ -564,9 +708,10 @@
     gap: 10px;
     margin: 24px -18px -8px;
     padding: 12px 18px calc(16px + env(safe-area-inset-bottom));
-    background: var(--bar);
+    background: linear-gradient(180deg, #3A2417 0%, #24160F 100%);
     border-top: 1px solid var(--gold-line);
     border-radius: 0 0 var(--radius-sheet) var(--radius-sheet);
+    box-shadow: 0 -10px 26px rgba(0, 0, 0, 0.35);
   }
 
   .nav-back {
@@ -606,7 +751,7 @@
     font-weight: 700;
     letter-spacing: 0.02em;
     color: var(--gold-ink);
-    background: var(--gold-soft);
+    background: var(--sel-grad);
     border: 1px solid var(--line);
     padding: 2px 8px;
     border-radius: 999px;
@@ -739,7 +884,7 @@
     padding: 10px 8px;
     border: 1.5px solid var(--line-strong);
     border-radius: 12px;
-    background: var(--surface);
+    background: var(--surf-grad);
     font-family: inherit;
     font-size: 15.5px;
     font-weight: 600;
@@ -755,7 +900,7 @@
 
   .seg-btn[aria-pressed="true"] {
     border-color: var(--gold-deep);
-    background: var(--gold-soft);
+    background: var(--sel-grad);
     color: var(--ink-title);
     font-weight: 700;
     box-shadow: inset 0 0 0 1px var(--gold-deep);
@@ -777,7 +922,7 @@
     border: 1px solid var(--line-strong);
     border-radius: 16px;
     padding: 14px;
-    background: var(--surface);
+    background: var(--surf-grad);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
@@ -887,7 +1032,7 @@
     padding: 12px 13px;
     border: 1.5px solid var(--line-strong);
     border-radius: 16px;
-    background: var(--surface);
+    background: var(--surf-grad);
     font-family: inherit;
     color: var(--ink);
     cursor: pointer;
@@ -900,7 +1045,7 @@
 
   .svc-card[aria-pressed="true"] {
     border-color: var(--gold-deep);
-    background: var(--gold-soft);
+    background: var(--sel-grad);
     box-shadow: inset 0 0 0 1px var(--gold-deep);
   }
 
@@ -1028,7 +1173,7 @@
     padding: 8px 14px;
     border: 1.5px solid var(--line-strong);
     border-radius: 999px;
-    background: var(--surface);
+    background: var(--surf-grad);
     font-family: inherit;
     font-size: 14.5px;
     font-weight: 600;
@@ -1046,7 +1191,7 @@
 
   .chip[aria-pressed="true"] {
     border-color: var(--gold-deep);
-    background: var(--gold-soft);
+    background: var(--sel-grad);
     color: var(--ink-title);
     box-shadow: inset 0 0 0 1px var(--gold-deep);
   }
@@ -1062,7 +1207,7 @@
     padding: 12px 12px;
     border: 1.5px solid var(--line-strong);
     border-radius: 14px;
-    background: var(--surface);
+    background: var(--surf-grad);
     font-family: inherit;
     font-size: 14.5px;
     font-weight: 600;
@@ -1075,7 +1220,7 @@
 
   .pref-btn[aria-pressed="true"] {
     border-color: var(--gold-deep);
-    background: var(--gold-soft);
+    background: var(--sel-grad);
     color: var(--ink-title);
     font-weight: 700;
     box-shadow: inset 0 0 0 1px var(--gold-deep);
@@ -1137,7 +1282,7 @@
     padding: 11px 13px;
     border: 1.5px solid var(--line-strong);
     border-radius: 14px;
-    background: var(--surface);
+    background: var(--surf-grad);
     font-family: inherit;
     font-size: 15px;
     font-weight: 600;
@@ -1149,7 +1294,7 @@
 
   .check-row[aria-pressed="true"] {
     border-color: var(--gold-deep);
-    background: var(--gold-soft);
+    background: var(--sel-grad);
     box-shadow: inset 0 0 0 1px var(--gold-deep);
   }
 
@@ -1237,8 +1382,9 @@
     place-items: center;
     border-radius: 50%;
     border: 1.5px solid var(--gold-deep);
-    background: var(--gold-soft);
+    background: radial-gradient(circle at 50% 30%, #6A4A2A 0%, #4A3321 70%);
     color: var(--gold-ink);
+    box-shadow: 0 0 24px rgba(255, 196, 110, 0.28), inset 0 1px 0 rgba(255, 236, 190, 0.35);
   }
 
   .done-seal svg {
@@ -1265,7 +1411,7 @@
   }
 
   .summary-card {
-    background: var(--surface);
+    background: var(--surf-grad);
     border: 1px solid var(--line);
     border-radius: 18px;
     padding: 4px 16px;
@@ -1467,7 +1613,7 @@
     padding: 10px 12px;
     border-radius: 12px;
     border: 1px solid var(--gold-deep);
-    background: var(--surface);
+    background: var(--surf-grad);
     color: var(--ink);
     text-decoration: none;
     transition: background 0.15s ease, transform 0.08s ease;
@@ -1475,7 +1621,7 @@
 
   .contact-link:active {
     transform: scale(0.99);
-    background: var(--gold-soft);
+    background: var(--sel-grad);
   }
 
   .contact-link:focus-visible {
@@ -1618,7 +1764,8 @@
     padding: 16px;
     border-radius: 18px;
     border: 1px solid var(--gold-line);
-    background: linear-gradient(180deg, #3A2A1C 0%, #2A1F17 100%);
+    background: linear-gradient(180deg, #57391F 0%, #3D291A 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 232, 184, 0.20), 0 10px 26px rgba(0, 0, 0, 0.28);
   }
 
   .pay-head {
@@ -1726,7 +1873,7 @@
     padding: 8px 10px;
     border-radius: 12px;
     border: 1px solid var(--gold-deep);
-    background: var(--surface);
+    background: var(--surf-grad);
     color: var(--ink-title);
     font-family: inherit;
     font-size: 13.5px;
@@ -1744,7 +1891,7 @@
 
   .pay-copy:hover,
   .pay-copy:active {
-    background: var(--gold-soft);
+    background: var(--sel-grad);
   }
 
   .pay-copy:active {
@@ -1774,7 +1921,7 @@
     max-height: 84vh;
     display: flex;
     flex-direction: column;
-    background: var(--card);
+    background: linear-gradient(180deg, #3E2819 0%, #2E1D13 100%);
     border: 1px solid var(--gold-line);
     border-radius: 24px 24px 0 0;
     box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.55);
@@ -1826,7 +1973,7 @@
   .rec {
     border: 1px solid var(--line-strong);
     border-radius: 14px;
-    background: var(--surface);
+    background: var(--surf-grad);
     padding: 12px;
     margin-bottom: 10px;
   }
@@ -1948,9 +2095,9 @@
     width: max-content;
     padding: 12px 16px;
     border-radius: 12px;
-    background: #33251B;
-    color: #F6EFE5;
-    border: 1px solid rgba(224, 190, 120, 0.55);
+    background: linear-gradient(180deg, #4E3623 0%, #3B2819 100%);
+    color: #FCF7EF;
+    border: 1px solid rgba(240, 204, 138, 0.60);
     font-size: 14px;
     font-weight: 600;
     line-height: 1.5;
@@ -2037,9 +2184,9 @@
     max-height: 86vh;
     display: flex;
     flex-direction: column;
-    background: #261C15;
-    color: #EFE6D8;
-    border: 1px solid rgba(218, 179, 108, 0.34);
+    background: linear-gradient(180deg, #3C2718 0%, #2E1D13 100%);
+    color: #F6EEE1;
+    border: 1px solid rgba(240, 204, 138, 0.46);
     border-bottom: 0;
     border-radius: 26px 26px 0 0;
     box-shadow: 0 -14px 44px rgba(0, 0, 0, 0.42);
@@ -2064,7 +2211,7 @@
     align-items: center;
     gap: 8px;
     padding: 14px 12px 12px;
-    background: linear-gradient(180deg, #33251B 0%, #2A1F17 100%);
+    background: linear-gradient(180deg, #4C3321 0%, #38251A 100%);
     border-bottom: 1px solid var(--gold-line);
   }
 
@@ -2078,8 +2225,8 @@
     padding: 8px 10px;
     border: 1.5px solid var(--gold-deep);
     border-radius: 12px;
-    background: #2E221A;
-    color: #F6EFE5;
+    background: linear-gradient(180deg, #4A3220 0%, #3A2719 100%);
+    color: #FCF7EF;
     font-family: inherit;
     font-size: 15px;
     font-weight: 700;
@@ -2097,7 +2244,7 @@
 
   .picker-step:active:not(:disabled) {
     transform: scale(0.97);
-    background: #3E2C1E;
+    background: #5A4128;
   }
 
   .picker-step:focus-visible {
@@ -2146,7 +2293,7 @@
     display: flex;
     flex-direction: column;
     gap: 8px;
-    background: #261C15;
+    background: #33221A;
   }
 
   .picker-opt {
@@ -2160,8 +2307,8 @@
     padding: 12px 16px;
     border: 1.5px solid var(--line-strong);
     border-radius: 14px;
-    background: #33251B;
-    color: #EFE6D8;
+    background: linear-gradient(180deg, #46301F 0%, #38251A 100%);
+    color: #F6EEE1;
     font-family: inherit;
     font-size: 18px;
     font-weight: 600;
@@ -2182,8 +2329,8 @@
 
   .picker-opt[aria-checked="true"] {
     border-color: var(--gold-deep);
-    background: #46321F;
-    color: #F6EFE5;
+    background: linear-gradient(180deg, #5C4329 0%, #4A3320 100%);
+    color: #FCF7EF;
     font-weight: 800;
     box-shadow: inset 0 0 0 1px var(--gold-deep);
   }
@@ -2215,25 +2362,25 @@
   .picker-foot {
     flex: 0 0 auto;
     padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
-    background: #1C1510;
+    background: linear-gradient(180deg, #2E1C12 0%, #24160F 100%);
     border-top: 1px solid var(--gold-line);
   }
 
   .picker-done {
     width: 100%;
     min-height: 56px;
-    border: 1.5px solid #7A3410;
+    border: 1.5px solid #FFE3A9;
     border-radius: 14px;
     background:
-      linear-gradient(180deg, rgba(23, 18, 14, 0.12) 0%, rgba(23, 18, 14, 0.12) 100%),
-      linear-gradient(135deg, #C95D24 0%, #B9531F 55%, #A84617 100%);
-    color: #FFFFFF;
+      linear-gradient(180deg, rgba(255, 244, 214, 0.55) 0%, rgba(255, 244, 214, 0) 48%),
+      linear-gradient(135deg, #FFC271 0%, #F69E4A 36%, #E97B31 70%, #DA6222 100%);
+    color: #2B1305;
     font-family: inherit;
     font-size: 18px;
     font-weight: 800;
     letter-spacing: 0.01em;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 20px rgba(226, 106, 34, 0.40), inset 0 1px 0 rgba(255, 250, 236, 0.60), inset 0 -2px 0 rgba(150, 62, 14, 0.30);
     transition: transform 0.08s ease, background 0.15s ease;
   }
 
@@ -2429,8 +2576,8 @@
     padding: 15px 16px;
     border-radius: 18px;
     border: 1px solid var(--gold-deep);
-    background: linear-gradient(180deg, #3D2C1E 0%, #2A1F17 100%);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    background: linear-gradient(180deg, #5E3F22 0%, #3F2A1A 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 232, 184, 0.24), 0 10px 26px rgba(0, 0, 0, 0.28), 0 0 22px rgba(255, 190, 100, 0.12);
   }
 
   .deposit-card .pay-title {
@@ -2450,8 +2597,8 @@
     margin-top: 2px;
     border-radius: 18px;
     border: 1px solid var(--gold-deep);
-    background: linear-gradient(180deg, #3A2A1C 0%, #2A1F17 100%);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    background: linear-gradient(180deg, #57391F 0%, #3D291A 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 232, 184, 0.20), 0 10px 26px rgba(0, 0, 0, 0.28);
     overflow: clip;
   }
 
@@ -2488,7 +2635,7 @@
     place-items: center;
     border-radius: 50%;
     border: 1px solid var(--gold-deep);
-    background: var(--gold-soft);
+    background: var(--sel-grad);
     color: var(--gold-ink);
   }
 
@@ -2606,7 +2753,7 @@
     padding: 9px 12px;
     border-radius: 12px;
     border: 1px solid var(--gold-deep);
-    background: var(--surface);
+    background: var(--surf-grad);
     color: var(--ink-title);
     font-family: inherit;
     font-size: 14px;
@@ -2624,7 +2771,7 @@
 
   .care-copy:hover,
   .care-copy:active {
-    background: var(--gold-soft);
+    background: var(--sel-grad);
   }
 
   .care-copy:active {
@@ -2649,6 +2796,20 @@
     .care-list li {
       font-size: 14.5px;
     }
+  }
+
+  /* ---------- Luxury layer: a bevel of light on every lit block, a warm glow on the chosen one ---------- */
+  .seg-btn, .svc-card, .chip, .pref-btn, .check-row, .contact-link, .picker-opt,
+  .pay-item, .rec, .summary-card, .price-guide, .agree-box, .follow-box, .photo-tip {
+    box-shadow: inset 0 1px 0 rgba(255, 232, 184, 0.14), 0 4px 12px rgba(0, 0, 0, 0.18);
+  }
+
+  .seg-btn[aria-pressed="true"],
+  .svc-card[aria-pressed="true"],
+  .chip[aria-pressed="true"],
+  .pref-btn[aria-pressed="true"],
+  .check-row[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 1px var(--gold-deep), inset 0 1px 0 rgba(255, 240, 200, 0.30), 0 0 18px rgba(255, 196, 110, 0.18);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -2684,13 +2845,18 @@
 
     <!-- ============ STEP 0 : START ============ -->
     <section class="step step-start" id="step0" aria-labelledby="startTitle">
+      <div class="hero" aria-hidden="true">
+        <div class="hero-frame">
+          <img src="data:image/jpeg;base64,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" alt="" width="294" height="342" decoding="async">
+        </div>
+      </div>
       <div class="seal-wrap">
         <svg class="mark" viewBox="0 0 96 96" aria-hidden="true">
-          <circle cx="48" cy="48" r="45" fill="#1C1510" stroke="#E0BE78" stroke-width="1.4"/>
-          <circle cx="48" cy="48" r="39.5" fill="none" stroke="#E0BE78" stroke-width="0.8" opacity="0.6"/>
-          <text x="48" y="64" text-anchor="middle" font-family="Hahmlet, serif" font-size="46" font-weight="600" fill="#F6EFE5">A</text>
-          <path d="M74 15.5c.7 4.2 1.8 5.3 6 6-4.2.7-5.3 1.8-6 6-.7-4.2-1.8-5.3-6-6 4.2-.7 5.3-1.8 6-6z" fill="#E6C682"/>
-          <path d="M20 74c.4 2.4 1 3 3.4 3.4-2.4.4-3 1-3.4 3.4-.4-2.4-1-3-3.4-3.4 2.4-.4 3-1 3.4-3.4z" fill="#E0BE78" opacity="0.9"/>
+          <circle cx="48" cy="48" r="45" fill="#2B1A11" stroke="#F0CE8C" stroke-width="1.6"/>
+          <circle cx="48" cy="48" r="39.5" fill="none" stroke="#E8C37F" stroke-width="0.9" opacity="0.75"/>
+          <text x="48" y="64" text-anchor="middle" font-family="Hahmlet, serif" font-size="46" font-weight="600" fill="#FCF7EF">A</text>
+          <path d="M74 15.5c.7 4.2 1.8 5.3 6 6-4.2.7-5.3 1.8-6 6-.7-4.2-1.8-5.3-6-6 4.2-.7 5.3-1.8 6-6z" fill="#F3D79A"/>
+          <path d="M20 74c.4 2.4 1 3 3.4 3.4-2.4.4-3 1-3.4 3.4-.4-2.4-1-3-3.4-3.4 2.4-.4 3-1 3.4-3.4z" fill="#E8C37F" opacity="0.95"/>
         </svg>
       </div>
       <p class="brand-line">AURA BEAUTY &amp; WELLNESS</p>
@@ -2717,6 +2883,12 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.4 7-11.5A7 7 0 1 0 5 9.5C5 14.6 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>
         전남 순천시 이수1길 24
       </p>
+
+      <div class="partner-card">
+        <svg class="partner-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 2.4c.85 4.9 2.5 6.5 7.4 7.4-4.9.85-6.5 2.5-7.4 7.4-.85-4.9-2.5-6.5-7.4-7.4 4.9-.85 6.5-2.5 7.4-7.4z" fill="currentColor"/><path d="M19.6 15.4c.4 2.3 1.1 3 3.4 3.4-2.3.4-3 1.1-3.4 3.4-.4-2.3-1.1-3-3.4-3.4 2.3-.4 3-1.1 3.4-3.4z" fill="currentColor" opacity="0.85"/></svg>
+        <p class="partner-head">순천 스마트헤어 원장과 함께합니다</p>
+        <p class="partner-body">AURA 정명숙이 모바일 문진 앱 제작과 <b>『AI와 AURA 반영구메이크업』</b> 전자책 집필까지 직접 도우며 함께 운영·지원하고 있습니다.</p>
+      </div>
 
       <div class="start-foot">
         <button type="button" class="link-btn" id="savedBtnStart">
